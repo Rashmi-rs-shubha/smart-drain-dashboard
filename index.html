@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Drain Guardian Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🌊 Smart Drain Guardian</h1>
+
+<h2>AI & IoT Based Smart Drain Monitoring System</h2>
+
+<h3>INSPIRE MANAK Science Exhibition Project</h3>
+
+<p><b>Developed By</b></p>
+
+<p><b>RASHMI RANJAN DAS</b></p>
+
+<p>Class VIII</p>
+
+<p>Jawahar Navodaya Vidyalaya, Bagudi, Balasore</p>
+
+</header>
+
+<section>
+
+<h2>📊 Live Drain Dashboard</h2>
+
+<div id="cards">
+
+<div class="card">
+<h3>💧 Water Level</h3>
+<p id="water">Loading...</p>
+</div>
+
+<div class="card">
+<h3>🗑 Plastic Level</h3>
+<p id="plastic">Loading...</p>
+</div>
+
+<div class="card">
+<h3>🌧 Rain Status</h3>
+<p id="rain">Loading...</p>
+</div>
+
+<div class="card">
+<h3>🚰 Drain Status</h3>
+<p id="drainStatus">Loading...</p>
+</div>
+
+<div class="card">
+<h3>❤️ Drain Health</h3>
+<p id="health">Loading...</p>
+</div>
+
+<div class="card">
+<h3>🧠 AI Prediction</h3>
+<p id="ai">Loading...</p>
+</div>
+
+<div class="card">
+<h3>🚨 Flood Risk</h3>
+<p id="risk">Loading...</p>
+</div>
+
+<div class="card">
+<h3>🟢 System Status</h3>
+<p id="system">ONLINE</p>
+</div>
+
+</div>
+
+</section>
+<section>
+
+<h2>📈 Water Level History</h2>
+
+<canvas id="waterChart"></canvas>
+
+</section>
+
+<section>
+
+<h2>❤️ Drain Health Gauge</h2>
+
+<div class="gauge-container">
+
+<div class="gauge">
+
+<div class="gauge-inner">
+
+<span id="gaugeValue">0%</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>🧠 AI Drain Health Analysis</h2>
+
+<div class="card">
+
+<h3>Overall Drain Condition</h3>
+
+<h1 id="status">Loading...</h1>
+
+<p id="suggestion">
+
+Waiting for live sensor data...
+
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>📅 Live System Information</h2>
+
+<div id="cards">
+
+<div class="card">
+
+<h3>🕒 Last Updated</h3>
+
+<p id="lastUpdate">Waiting...</p>
+
+</div>
+
+<div class="card">
+
+<h3>📡 Firebase Status</h3>
+
+<p id="firebaseStatus">Connecting...</p>
+
+</div>
+
+<div class="card">
+
+<h3>📶 NodeMCU Status</h3>
+
+<p id="nodeStatus">Waiting...</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>🔔 Latest Notifications</h2>
+
+<div class="card">
+
+<ul id="notificationList">
+
+<li>System Started...</li>
+
+</ul>
+
+</div>
+
+</section>
+<section id="emergencySection" class="card">
+
+<h2>🚨 Emergency Flood Mode</h2>
+
+<h1 id="emergencyStatus" style="color:green;">
+✅ NORMAL
+</h1>
+
+<p id="emergencyMessage">
+No flood risk detected.
+</p>
+
+</section>
+
+<section>
+
+<h2>📱 Community Reporting</h2>
+
+<div class="card">
+
+<p>
+Citizens can report blocked drains to help the municipality
+clean them quickly.
+</p>
+
+<button id="reportBtn">
+🚧 Report Drain Problem
+</button>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>📊 System Statistics</h2>
+
+<div id="cards">
+
+<div class="card">
+<h3>Total Alerts</h3>
+<p id="totalAlerts">0</p>
+</div>
+
+<div class="card">
+<h3>Danger Events</h3>
+<p id="dangerCount">0</p>
+</div>
+
+<div class="card">
+<h3>Normal Status</h3>
+<p id="normalCount">0</p>
+</div>
+
+<div class="card">
+<h3>Website Status</h3>
+<p style="color:green;">🟢 LIVE</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>🌍 Future Upgrades</h2>
+
+<div class="card">
+
+<ul>
+
+<li>📱 Android Mobile App</li>
+
+<li>📍 GPS Drain Location</li>
+
+<li>☀ Solar Powered System</li>
+
+<li>🤖 AI Flood Prediction</li>
+
+<li>📩 SMS & Email Alerts</li>
+
+<li>🏙 Smart City Integration</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>🌊 Smart Drain Guardian</h3>
+
+<p>
+AI & IoT Based Smart Drain Monitoring System
+</p>
+
+<p>
+Developed by <b>RASHMI RANJAN DAS</b>
+</p>
+
+<p>
+Jawahar Navodaya Vidyalaya, Bagudi, Balasore
+</p>
+
+<p>
+© 2026 INSPIRE MANAK Science Exhibition Project
+</p>
+
+</footer>
+<!-- ========================= -->
+<!-- JavaScript -->
+<!-- ========================= -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
