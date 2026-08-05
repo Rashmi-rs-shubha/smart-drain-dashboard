@@ -1,0 +1,516 @@
+/* ===================================================
+   SMART DRAIN GUARDIAN
+   PART 1
+=================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    background:#eef7ff;
+
+    color:#222;
+
+}
+
+/* ---------------- Header ---------------- */
+
+header{
+
+    background:linear-gradient(90deg,#0077ff,#00bcd4);
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.25);
+
+}
+
+header h1{
+
+    font-size:40px;
+
+    margin-bottom:10px;
+
+}
+
+header h2{
+
+    font-size:24px;
+
+    margin-bottom:10px;
+
+}
+
+header h3{
+
+    margin-top:15px;
+
+    font-size:20px;
+
+}
+
+header p{
+
+    font-size:18px;
+
+    margin-top:5px;
+
+}
+
+/* ---------------- Sections ---------------- */
+
+section{
+
+    width:95%;
+
+    margin:20px auto;
+
+}
+
+section h2{
+
+    color:#0077ff;
+
+    margin-bottom:15px;
+
+}
+
+/* ---------------- Dashboard Cards ---------------- */
+
+#cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+}
+
+/* ---------------- Card ---------------- */
+
+.card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+    transition:0.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,0.25);
+
+}
+
+.card h3{
+
+    color:#0077ff;
+
+    margin-bottom:15px;
+
+}
+
+.card p{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+}
+/* ===================================================
+   SMART DRAIN GUARDIAN
+   PART 2
+=================================================== */
+
+/* ---------------- Chart ---------------- */
+
+canvas{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+}
+
+/* ---------------- Gauge ---------------- */
+
+.gauge-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:30px 0;
+
+}
+
+.gauge{
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:conic-gradient(
+        #4CAF50 0%,
+        #4CAF50 96%,
+        #dddddd 96%,
+        #dddddd 100%
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.gauge-inner{
+
+    width:160px;
+
+    height:160px;
+
+    border-radius:50%;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    color:#0077ff;
+
+}
+
+/* ---------------- Button ---------------- */
+
+button{
+
+    background:#0077ff;
+
+   /* ===================================================
+   SMART DRAIN GUARDIAN
+   PART 3
+=================================================== */
+
+/* ---------- Emergency Flood Mode ---------- */
+
+#emergencySection{
+
+    border:3px solid #ff4444;
+
+    background:#fff;
+
+    transition:0.5s;
+
+}
+
+.emergency{
+
+    background:#ff4444 !important;
+
+    color:white;
+
+    animation:flash 1s infinite;
+
+}
+
+@keyframes flash{
+
+    0%{opacity:1;}
+
+    50%{opacity:0.5;}
+
+    100%{opacity:1;}
+
+}
+
+/* ---------- Notification Panel ---------- */
+
+#notificationList{
+
+    list-style:none;
+
+    padding:10px;
+
+    text-align:left;
+
+}
+
+#notificationList li{
+
+    padding:10px;
+
+    margin:8px 0;
+
+    border-radius:8px;
+
+    background:#eef7ff;
+
+    border-left:5px solid #0077ff;
+
+    font-size:17px;
+
+}
+
+/* ---------- Status Colors ---------- */
+
+#status{
+
+    font-size:30px;
+
+    font-weight:bold;
+
+}
+
+#suggestion{
+
+    margin-top:10px;
+
+    font-size:18px;
+
+}
+
+/* ---------- Live Data ---------- */
+
+#lastUpdate,
+#firebaseStatus,
+#nodeStatus{
+
+    color:#0077ff;
+
+    font-weight:bold;
+
+}
+
+/* ---------- Statistics ---------- */
+
+#totalAlerts,
+#dangerCount,
+#normalCount{
+
+    font-size:32px;
+
+    color:#ff5722;
+
+    font-weight:bold;
+
+}
+
+/* ---------- Responsive Design ---------- */
+
+@media(max-width:768px){
+
+header h1{
+
+    font-size:30px;
+
+}
+
+header h2{
+
+    font-size:18px;
+
+}
+
+.card{
+
+    padding:15px;
+
+}
+
+.card h3{
+
+    font-size:18px;
+
+}
+
+.card p{
+
+    font-size:20px;
+
+}
+
+.gauge{
+
+    width:180px;
+
+    height:180px;
+
+}
+
+.gauge-inner{
+
+    width:130px;
+
+    height:130px;
+
+    font-size:28px;
+
+}
+
+button{
+
+    width:100%;
+
+}
+
+}
+/* ===================================================
+   SMART DRAIN GUARDIAN
+   PART 4
+=================================================== */
+
+/* -------- Smooth Animations -------- */
+
+.card,
+button,
+.gauge,
+#emergencySection{
+
+    transition:all 0.3s ease;
+
+}
+
+/* -------- Card Hover -------- */
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 10px 25px rgba(0,119,255,0.35);
+
+}
+
+/* -------- Button Hover -------- */
+
+button:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* -------- Gauge Animation -------- */
+
+.gauge{
+
+    transition:background 1s ease;
+
+}
+
+/* -------- Water Level Colors -------- */
+
+#water{
+
+    color:#2196F3;
+
+}
+
+#plastic{
+
+    color:#FF9800;
+
+}
+
+#drainStatus{
+
+    color:#4CAF50;
+
+}
+
+#rain{
+
+    color:#3F51B5;
+
+}
+
+#health{
+
+    color:#00C853;
+
+}
+
+#ai{
+
+    color:#9C27B0;
+
+}
+
+#risk{
+
+    color:#F44336;
+
+}
+
+/* -------- Scroll Bar -------- */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#eeeeee;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#0077ff;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#005fcc;
+
+}
+
+/* -------- Footer -------- */
+
+footer{
+
+    margin-top:40px;
+
+}
+
+/* -------- End -------- */
